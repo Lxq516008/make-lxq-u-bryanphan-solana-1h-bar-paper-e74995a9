@@ -22,13 +22,13 @@ slowly toward confirmed strength and out of broken trends:
 2. **Trend exits (checked every bar)** — sell a holding outright when its
    6h return is under −1.5% and it trades below its 12-bar EMA, when its
    12h return is under −2.5%, or when it is worth 3.5% less than it cost.
-   A sold symbol rests 18 bars before it can be bought again, to avoid
+   A sold symbol rests 24 bars before it can be bought again, to avoid
    whipsaw churn.
 3. **Rotation into strength (every 6 bars)** — score symbols by 12h return
    plus half their gap above the 12-bar EMA, and deploy cash into the top
    three up to target weights of 24% / 20% / 16% (under the 25% weight
    cap). A name only receives cash in a confirmed uptrend (12h return over
-   +0.5%, above its EMA, 6h return positive) and only when at least 3
+   +1.0%, above its EMA, 6h return positive) and only when at least 3
    universe names share a positive 12h return. Top-ups are at least 3% of
    equity, so the 10 bps fee + 5 bps slippage per trade stays trivial.
 
@@ -39,8 +39,8 @@ trigger.
 ## Local result (dev window)
 
 Graded locally with the kit's `grade-local` (process driver) on the frozen
-dev window: net PnL −$403.54 on $10,000 paper capital, max drawdown 4.04%,
-34 trades — versus −$869.34 for the equal-weight buy-and-hold baseline on
+dev window: net PnL −$368.85 on $10,000 paper capital, max drawdown 3.69%,
+31 trades — versus −$869.34 for the equal-weight buy-and-hold baseline on
 the same window. The final window is a future 72h span, so this only shows
 the bot behaves as intended, not a forecast.
 

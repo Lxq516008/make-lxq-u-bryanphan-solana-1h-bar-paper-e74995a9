@@ -9,12 +9,12 @@
 //      in a fall we already hold some cash.
 //   2. Every bar, sell a holding outright when its trend is clearly broken
 //      (6h return under -1.5% and below its 12-bar EMA, 12h return under
-//      -2.5%, or worth 3.5% less than it cost). A sold symbol rests for 18
+//      -2.5%, or worth 3.5% less than it cost). A sold symbol rests for 24
 //      bars before it can be bought again, to avoid whipsaw churn.
 //   3. Every 6 bars, deploy cash into the strongest names (scored by 12h
 //      return plus half the EMA gap) up to target weights of 24% / 20% /
 //      16% for the top three (under the 25% weight cap), only when the name
-//      itself is in a confirmed uptrend (12h return over +0.5%, above its
+//      itself is in a confirmed uptrend (12h return over +1.0%, above its
 //      EMA, 6h return positive) and at least 3 universe names share a
 //      positive 12h return, and only in chunks of at least 3%
 //      of equity so fees (10 bps + 5 bps slippage each way) stay trivial.
@@ -28,7 +28,7 @@ import { runBars, type BuyInput, type SellInput } from './vendor/makefun-bars.ts
 const INIT_WEIGHT = 0.1; // per symbol on the first tradable bar
 const CHECK_EVERY = 6; // bars between rotation checks
 const EMA_SPAN = 12;
-const COOLDOWN_BARS = 18; // rest after a sale before re-entry
+const COOLDOWN_BARS = 24; // rest after a sale before re-entry
 const TARGETS = [0.24, 0.2, 0.16]; // top-3 target weights
 const MIN_ADD = 0.03; // smallest top-up, as a fraction of equity
 const MAX_SLIPPAGE_BPS = 150;
@@ -123,7 +123,7 @@ await runBars({
     const breadth = scored.filter((row) => row.ret12 > 0).length;
     scored.forEach((row, rank) => {
       if (!rotationBar || rank >= TARGETS.length || breadth < 3) return;
-      if (row.ret6 <= 0 || row.ret12 <= 0.005 || row.gap <= 0 || state.seq < row.s.cooldownUntil) return;
+      if (row.ret6 <= 0 || row.ret12 <= 0.01 || row.gap <= 0 || state.seq < row.s.cooldownUntil) return;
       const held = state.positions.get(row.sym);
       const heldValue = held === undefined ? 0 : Number(state.value(row.sym, held.qty));
       // A position being sold this reply is on its way out; do not top it up.
