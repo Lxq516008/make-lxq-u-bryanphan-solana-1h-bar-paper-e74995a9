@@ -1,8 +1,8 @@
 # Slow Rotation Trend Bot — Solana 1H Bars
 
 [![make.fun](https://make.fun/badge/u-bryanphan-solana-1h-bar-paper-e74995a9.svg)](https://make.fun/bounty/u-bryanphan-solana-1h-bar-paper-e74995a9)
-[![rank](https://make.fun/badge/u-bryanphan-solana-1h-bar-paper-e74995a9/rank.svg?repo=Lxq516008/make-lxq-u-bryanphan-solana-1h-bar-paper-e74995a9)](https://make.fun/bounty/u-bryanphan-solana-1h-bar-paper-e74995a9)
-[![reward](https://make.fun/badge/u-bryanphan-solana-1h-bar-paper-e74995a9/reward.svg?repo=Lxq516008/make-lxq-u-bryanphan-solana-1h-bar-paper-e74995a9)](https://make.fun/bounty/u-bryanphan-solana-1h-bar-paper-e74995a9)
+[![rank](https://make.fun/badge/u-bryanphan-solana-1h-bar-paper-e74995a9/Lxq516008/make-lxq-u-bryanphan-solana-1h-bar-paper-e74995a9/rank.svg)](https://make.fun/bounty/u-bryanphan-solana-1h-bar-paper-e74995a9/leaderboard)
+[![reward](https://make.fun/badge/u-bryanphan-solana-1h-bar-paper-e74995a9/Lxq516008/make-lxq-u-bryanphan-solana-1h-bar-paper-e74995a9/reward.svg)](https://make.fun/bounty/u-bryanphan-solana-1h-bar-paper-e74995a9)
 
 A deterministic, long-only paper-trading bot for make.fun's `solana-bars-1h`
 template (`bars-forward-72h`, ranked by `net_pnl`). It speaks the
